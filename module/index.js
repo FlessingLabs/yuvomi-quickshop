@@ -15,11 +15,10 @@
 import { api } from '/api.js';
 import { t, getFormatLocale } from '/i18n.js';
 import { esc } from '/utils/html.js';
-import { renderPageHeader, renderPageTitle, renderPageActions, renderPageBody, renderPageSection } from '/utils/page-layout.js';
-import { showToast } from '/utils/toast-show.js';
 import { createCatalogClient } from './lib/catalog-api.js';
 import { addToShoppingList, createSerialQueue, normalizeName } from './lib/add-to-list.js';
 import { parsePriceInput, formatPrice, priceInputValue } from './lib/price.js';
+import { pageMarkup, showToast } from './lib/yuvomi-ui.js';
 
 const ID = 'flessinglabs-quickshop';
 const LIST_KEY = `${ID}:list`;
@@ -53,13 +52,11 @@ export async function render(container, { signal } = {}) {
 
   container.replaceChildren();
   container.insertAdjacentHTML('beforeend',
-    renderPageHeader({
-      title: renderPageTitle(esc(tr('title'))),
-      actions: renderPageActions('<div class="qs-target" data-qs="target"></div>'),
-    })
-    + renderPageBody({
-      className: 'qs',
-      content: renderPageSection({ content: '<div data-qs="main" aria-busy="true"></div>' }),
+    pageMarkup({
+      title: tr('title'),
+      actions: '<div class="qs-target" data-qs="target"></div>',
+      bodyClass: 'qs',
+      content: '<div data-qs="main" aria-busy="true"></div>',
     }));
   const main = container.querySelector('[data-qs="main"]');
   const target = container.querySelector('[data-qs="target"]');
