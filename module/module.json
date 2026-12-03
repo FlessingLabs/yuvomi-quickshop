@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "flessinglabs-quickshop",
   "name": "FlessingLabs Einkaufszettel",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Artikelkatalog für die Einkaufsliste: Artikel einmal anlegen, mit einem Tipp auf die Liste setzen. Version 2 braucht Yuvomi mit Modulspeicher (/api/v1/modules/:id/records).",
   "entry": "index.js",
   "style": "style.css",

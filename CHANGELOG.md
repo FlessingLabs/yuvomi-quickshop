@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2
+
+- **Läuft mit Yuvomi ab 2.88:** Seit 2.88 dürfen Module von Yuvomi nur noch `/api.js`, `/i18n.js` und `/utils/html.js` importieren; `/utils/page-layout.js` und `/utils/toast-show.js` ließen das Modul nicht laden. Seitenkopf und Rückmeldungen kommen jetzt aus `module/lib/yuvomi-ui.js` (Toasts weiter über Yuvomis eigene Anzeige), ein Test verhindert solche Importe künftig. Wichtig, bevor der Fork auf Yuvomi 2.88 oder neuer kommt; mit dem jetzigen Fork funktioniert es unverändert.
+
 ## 2.0.1
 
 - Anzeigename zu **Einkaufszettel** geändert; technische Modul-ID und vorhandene Daten bleiben erhalten.
